@@ -4,7 +4,7 @@ Bem-vindo ao meu portfólio!
 Este repositório contém o código-fonte da minha **Home Page Profissional e Pessoal**, desenvolvida para apresentar minha trajetória como **Analista de TI**, **Desenvolvedor Java Full Stack** e **Professor Universitário**.
 
 🔗 **Acesse o portfólio online:**  
-https://jotamarcos.github.io/masterbare/
+https://jotamarcos.github.io/masterbareh/
 
 ---
 
