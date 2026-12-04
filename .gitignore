@@ -1,0 +1,13 @@
+# Dependências e saídas locais
+node_modules/
+.netlify/
+
+# IDEs e sistema operacional
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*

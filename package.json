@@ -1,0 +1,28 @@
+{
+  "name": "masterbareh",
+  "version": "2.0.0",
+  "private": true,
+  "description": "PortfÃ³lio estÃ¡tico Master Bareh de JoÃ£o Marcos Aires Duarte.",
+  "type": "module",
+  "scripts": {
+    "start": "serve . --listen 4173",
+    "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
+    "lint:html": "html-validate index.html",
+    "lint:css": "stylelint \"css/**/*.css\"",
+    "lint:js": "eslint js scripts",
+    "check:i18n": "node scripts/check-i18n.js",
+    "test": "npm run lint && npm run check:i18n"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.25.0",
+    "serve": "^14.2.8",
+    "stylelint": "^18.2.0",
+    "stylelint-config-recommended": "^19.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
