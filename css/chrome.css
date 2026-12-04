@@ -1,0 +1,480 @@
+/* Cabeçalho fixo e rodapé: usam apenas tokens, por isso funcionam nos temas claro, escuro e sistema. */
+
+html {
+  scroll-padding-top: calc(var(--header-height, 80px) + 16px);
+}
+
+/* Cabeçalho */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow .25s var(--ease), background-color .25s var(--ease);
+}
+
+.site-header.is-scrolled {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  box-shadow: 0 10px 30px -18px rgba(0,0,0,.55);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.wordmark-monogram {
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+
+.wordmark:hover .wordmark-monogram {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.wordmark:hover {
+  color: inherit;
+}
+
+.main-nav a:not(.nav-contact) {
+  position: relative;
+}
+
+.main-nav a:not(.nav-contact)::after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .25s var(--ease);
+}
+
+.main-nav a:not(.nav-contact):hover::after,
+.main-nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.main-nav a[aria-current] {
+  color: var(--accent);
+}
+
+.nav-contact {
+  border-color: var(--accent);
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+
+.nav-contact:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.main-nav .nav-contact:hover span,
+.main-nav .nav-contact:hover span + span {
+  color: var(--accent-ink);
+}
+
+.site-controls {
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-raised) 70%, transparent);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 10px;
+}
+
+.control + .control {
+  border-left: 1px solid var(--line);
+}
+
+.control label {
+  white-space: nowrap;
+}
+
+.control label::before {
+  margin-right: 5px;
+  color: var(--accent);
+  font-size: .8rem;
+}
+
+.control-theme label::before {
+  content: "◐";
+}
+
+.control-language label::before {
+  content: "文";
+}
+
+.select-field {
+  position: relative;
+  display: inline-flex;
+}
+
+.select-field::after {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  content: "";
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.site-controls select,
+html[data-theme] .site-controls select {
+  min-height: 34px;
+  padding: 0 30px 0 10px;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease);
+}
+
+.site-controls select:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.site-controls select option {
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+
+/* Rodapé */
+
+.site-footer {
+  position: relative;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 40%),
+    var(--surface-alt);
+  color: var(--muted);
+}
+
+.site-footer::before {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent 60%);
+  content: "";
+}
+
+.footer-inner {
+  max-width: var(--wrap);
+  margin: auto;
+  padding: clamp(36px, 4vw, 60px) var(--gutter) clamp(28px, 3vw, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.footer-tagline {
+  max-width: 20ch;
+  margin: 18px 0 10px;
+  color: var(--ink);
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+}
+
+.footer-lede {
+  max-width: 38ch;
+  margin: 0 0 18px;
+  font-size: .86rem;
+  line-height: 1.6;
+}
+
+.footer-social {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 8px;
+}
+
+.footer-social a {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: border-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease), background-color .2s var(--ease);
+}
+
+.footer-social a:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.footer-social svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer-title {
+  margin: 4px 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  font: 400 .62rem/1.5 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.footer-column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.footer-column a {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink);
+  font-size: .86rem;
+  transition: color .2s var(--ease), padding-left .2s var(--ease);
+}
+
+.footer-arrow {
+  color: var(--muted);
+  font-size: .8rem;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+}
+
+.footer-column a:hover {
+  padding-left: 4px;
+  color: var(--accent);
+}
+
+.footer-column a:hover .footer-arrow,
+.footer-column a:focus-visible .footer-arrow {
+  opacity: 1;
+  color: var(--accent);
+  transform: none;
+}
+
+.footer-status {
+  margin: 16px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font: 400 .6rem/1.5 var(--mono);
+  letter-spacing: .08em;
+}
+
+.status-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+  animation: status-pulse 2.4s var(--ease) infinite;
+}
+
+@keyframes status-pulse {
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+.footer-bottom {
+  max-width: var(--wrap);
+  margin: auto;
+  padding: 14px var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  border-top: 1px solid var(--line);
+  font: 400 .62rem/1.5 var(--mono);
+  letter-spacing: .04em;
+}
+
+.footer-location {
+  margin-left: auto;
+}
+
+.back-top {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: .95rem;
+  transition: background-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
+}
+
+.back-top:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-2px);
+}
+
+/* Faixa de áreas de atuação: cartões numerados */
+
+.signal-inner {
+  gap: clamp(10px, 1.5vw, 18px);
+  padding-top: clamp(18px, 2vw, 28px);
+  padding-bottom: clamp(18px, 2vw, 28px);
+  counter-reset: signal;
+}
+
+.signal-inner > div,
+html[data-theme] .signal-inner > div {
+  position: relative;
+  padding: 18px 20px 18px 66px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-raised) 65%, transparent);
+  counter-increment: signal;
+  transition: border-color .2s var(--ease), transform .2s var(--ease);
+}
+
+.signal-inner > div::before {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font: 400 .66rem var(--mono);
+  content: "0" counter(signal);
+  transform: translateY(-50%);
+}
+
+.signal-inner > div::after {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 36px;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+  transition: width .3s var(--ease);
+}
+
+.signal-inner > div:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  transform: translateY(-2px);
+}
+
+.signal-inner > div:hover::after {
+  width: calc(100% + 2px);
+}
+
+@media (max-width: 1040px) {
+  .site-controls {
+    width: auto;
+    margin-left: auto;
+    padding-top: 5px;
+  }
+
+  .footer-inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* No celular o cabeçalho ocupa várias linhas: deixa de ser fixo para não cobrir o conteúdo. */
+@media (max-width: 680px) {
+  html {
+    scroll-padding-top: 12px;
+  }
+
+  .site-header {
+    position: relative;
+  }
+
+  .site-controls {
+    width: 100%;
+    margin-left: 0;
+    border-radius: 14px;
+  }
+
+  .control {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Só o ícone fica visível; o nome continua acessível pelo aria-label do select. */
+  .control label {
+    font-size: 0;
+  }
+
+  .select-field,
+  .site-controls select {
+    width: 100%;
+  }
+
+  .footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-column:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-location {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+  }
+}
+

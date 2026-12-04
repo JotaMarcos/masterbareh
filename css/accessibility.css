@@ -1,0 +1,24 @@
+/* Preferências de acessibilidade: movimento reduzido e alto contraste. */
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto!important;
+    animation-duration: .01ms!important;
+    animation-iteration-count: 1!important;
+    transition-duration: .01ms!important;
+  }
+}
+
+@media(prefers-contrast:more) {
+  :root {
+    --muted: #d7e0e1;
+    --line: #70828a;
+    --accent: #00f3dc;
+  }
+  a:focus-visible,
+  select:focus-visible {
+    outline-width: 4px;
+  }
+}
