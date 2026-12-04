@@ -1,4 +1,4 @@
-# Masterbare — Portfólio Profissional e Pessoal
+# Masterbareh — Portfólio Profissional e Pessoal
 
 Bem-vindo ao meu portfólio!  
 Este repositório contém o código-fonte da minha **Home Page Profissional e Pessoal**, desenvolvida para apresentar minha trajetória como **Analista de TI**, **Desenvolvedor Java Full Stack** e **Professor Universitário**.
@@ -105,7 +105,7 @@ O deploy é realizado via **GitHub Pages**:
 
 - **LinkedIn:** https://www.linkedin.com/in/jotamarcos  
 - **GitHub:** https://github.com/JotaMarcos  
-- **Portfólio:** https://jotamarcos.github.io/masterbare/
+- **Portfólio:** https://jotamarcos.github.io/masterbareh/
 
 ---
 
