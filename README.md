@@ -1,124 +1,183 @@
-# Masterbareh — Portfólio Profissional e Pessoal
+<div align="center">
 
-Bem-vindo ao meu portfólio!  
-Este repositório contém o código-fonte da minha **Home Page Profissional e Pessoal**, desenvolvida para apresentar minha trajetória como **Analista de TI**, **Desenvolvedor Java Full Stack** e **Professor Universitário**.
+# Master Bareh
 
-🔗 **Acesse o portfólio online:**  
-https://jotamarcos.github.io/masterbareh/
+**Portfólio profissional de João Marcos Aires Duarte**
+
+Conectando ciência, inovação e tecnologia entre profissionais, empresas, academia e mercado.
+
+**[Acesse o portfólio online](https://jotamarcos.github.io/masterbareh/)**
+
+[![CI](https://github.com/JotaMarcos/masterbareh/actions/workflows/ci.yml/badge.svg)](https://github.com/JotaMarcos/masterbareh/actions/workflows/ci.yml)
+![HTML5](https://img.shields.io/badge/HTML5-semântico-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-modular-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![Netlify](https://img.shields.io/badge/deploy-Netlify-00C7B7?logo=netlify&logoColor=white)
+
+</div>
+
+<p align="center">
+  <img src="docs/preview-desktop.webp" alt="Página inicial do portfólio Master Bareh em tela de computador" width="74%">
+  &nbsp;
+  <img src="docs/preview-mobile.webp" alt="Página inicial do portfólio Master Bareh em celular" width="20%">
+</p>
+
+## Proposta
+
+O Master Bareh apresenta a trajetória de João Marcos Aires Duarte em três frentes que se complementam:
+
+| Frente | O que o visitante encontra |
+|---|---|
+| **Profissional** | Sustentação e integração de sistemas do Poder Judiciário do Amazonas (Projeto Novo TJAM), com APIs, SOAP, MNI e PostgreSQL. |
+| **Engenharia** | Projetos autorais em Java, Spring Boot, Angular, Go e TypeScript, cada um com link direto para o repositório ou a demonstração. |
+| **Acadêmica** | Docência em tecnologia na Faculdade Senac AM e materiais didáticos abertos, como o livro de Programação Orientada a Objetos com Java 25. |
+
+O objetivo é que recrutadores, empresas, estudantes e comunidades de desenvolvimento entendam em poucos segundos quem é o autor, o que ele constrói e como iniciar uma conversa.
+
+## O que há de novo nesta versão
+
+A versão 2.0 é uma reestruturação completa do código, mantendo conteúdo, identidade visual e comportamento da versão anterior.
+
+**Código e organização**
+
+- O antigo arquivo único de 229 KB, com fontes, imagem, CSS e JavaScript embutidos, foi separado em camadas independentes: estrutura (HTML), apresentação (CSS por responsabilidade) e comportamento (JavaScript dividido em módulos por função).
+- Traduções extraídas para um arquivo por idioma, o que permite revisar ou acrescentar idiomas sem tocar na lógica.
+- Fontes e retrato passaram a ser arquivos próprios, armazenados em cache pelo navegador entre visitas.
+
+**Experiência de uso**
+
+- Layout fluido: largura, margens e espaçamentos acompanham o tamanho da tela, do celular ao monitor ultralargo, sem faixas vazias nas laterais.
+- Cabeçalho fixo com desfoque de fundo, barra de progresso de leitura e destaque automático da seção visível no menu.
+- Seletores de tema e idioma redesenhados em um único controle compacto.
+- Áreas de atuação apresentadas como cartões numerados.
+- Rodapé completo com navegação, projetos em destaque, canais de contato e retorno ao topo.
+- Ano do rodapé atualizado automaticamente.
+
+**Qualidade e entrega**
+
+- Lint de HTML, CSS e JavaScript e verificação de consistência das traduções, executados localmente e na integração contínua (GitHub Actions).
+- Cabeçalhos de segurança e de cache configurados para o Netlify.
+
+## Funcionalidades
+
+- **Seis idiomas:** português, inglês, espanhol, italiano, chinês simplificado e japonês. Textos, rótulos acessíveis, título e descrição da página são traduzidos.
+- **Três temas:** escuro (padrão), claro e sistema, que acompanha a preferência do sistema operacional em tempo real.
+- **Preferências salvas:** idioma e tema ficam guardados no navegador; se o armazenamento estiver bloqueado, a página continua funcionando normalmente.
+- **Navegação interligada:** âncoras internas com rolagem suave e links externos abrindo em nova guia com `rel="noopener noreferrer"`.
+
+## Arquitetura
+
+Site estático, sem framework e sem etapa de build: o que está no repositório é exatamente o que é publicado.
+
+```
+masterbareh/
+├── index.html              Estrutura semântica e conteúdo em português (idioma padrão)
+├── css/
+│   ├── fonts.css           @font-face das fontes locais
+│   ├── tokens.css          Variáveis de design: cores, tipografia, larguras e espaçamentos
+│   ├── base.css            Reset, elementos base e cabeçalho
+│   ├── sections.css        Seções da página
+│   ├── themes.css          Tema claro e tema que segue o sistema
+│   ├── responsive.css      Ajustes por largura de tela
+│   ├── chrome.css          Cabeçalho fixo, controles, faixa de áreas e rodapé
+│   └── accessibility.css   Movimento reduzido e alto contraste
+├── js/
+│   ├── main.js             Ponto de entrada: liga controles, preferências e cabeçalho
+│   ├── modules/
+│   │   ├── i18n.js         Aplica o dicionário do idioma aos atributos data-i18n
+│   │   ├── theme.js        Resolve o tema e sincroniza a cor da barra do navegador
+│   │   ├── header.js       Progresso de leitura, seção ativa e altura do cabeçalho
+│   │   └── storage.js      Acesso tolerante a falhas ao localStorage
+│   └── i18n/               Um arquivo de textos por idioma
+├── assets/                 Fontes WOFF2, retrato WebP e favicon SVG
+├── scripts/check-i18n.js   Garante que todos os idiomas têm as mesmas chaves
+├── docs/                   Imagens usadas neste README
+├── netlify.toml            Publicação, cabeçalhos de segurança e cache
+└── .github/workflows/      Integração contínua
+```
+
+### Decisões de projeto
+
+| Decisão | Motivo |
+|---|---|
+| HTML, CSS e JavaScript puros | Um portfólio de página única não justifica o custo de um framework; o carregamento fica mínimo e o código, fácil de manter. |
+| Scripts com `defer` e namespace único | Cada arquivo tem uma única responsabilidade e se registra em `window.MasterBareh`, sem empacotador. Diferente dos módulos ES, funciona também com a página aberta direto do disco. |
+| Tokens de design em variáveis CSS | Cores, larguras e espaçamentos são definidos uma vez e reaproveitados por todos os temas e telas. |
+| Textos com `data-i18n` | O HTML guarda o conteúdo em português (bom para indexação e para quem navega sem JavaScript) e os demais idiomas são aplicados no navegador. |
+| Fontes e imagens locais | Nenhuma requisição a servidores de terceiros: mais privacidade para o visitante e uma política de segurança restritiva. |
+| Content Security Policy com `'self'` | Bloqueia scripts, estilos e imagens de origem externa; não há código embutido no HTML. |
+
+## Acessibilidade
+
+- Link para pular direto ao conteúdo, landmarks (`header`, `nav`, `main`, `footer`) e hierarquia de títulos.
+- Foco visível em todos os elementos interativos e alvos de toque de pelo menos 40 px.
+- Rótulos acessíveis traduzidos junto com o idioma; item de menu da seção atual marcado com `aria-current`.
+- Respeito a `prefers-reduced-motion` e `prefers-contrast`.
+
+## Como executar localmente
+
+**Opção rápida:** abra o arquivo `index.html` com dois cliques. A página funciona completa, inclusive troca de idioma e tema, sem instalar nada.
+
+**Com servidor local** (o mesmo comportamento da publicação, incluindo caminhos HTTP). Requisito: [Node.js](https://nodejs.org/) 20 ou superior.
+
+```bash
+git clone https://github.com/JotaMarcos/masterbareh.git
+cd masterbareh
+npm install
+npm start
+```
+
+Acesse `http://localhost:4173`.
+
+## Como testar
+
+```bash
+npm test
+```
+
+| Comando | Verificação |
+|---|---|
+| `npm run lint:html` | Validação do HTML (html-validate) |
+| `npm run lint:css` | Erros de CSS (Stylelint) |
+| `npm run lint:js` | Qualidade do JavaScript (ESLint) |
+| `npm run check:i18n` | Todos os idiomas com as mesmas chaves e nenhuma chave do HTML sem tradução |
+
+Roteiro manual recomendado antes de publicar:
+
+1. Trocar os seis idiomas e conferir textos, título da aba e rótulos.
+2. Alternar os três temas e recarregar a página para confirmar que a preferência foi mantida.
+3. Navegar pelo menu, pelo rodapé e pelo botão de voltar ao topo.
+4. Repetir no celular (ou no modo responsivo do navegador) e conferir que não há rolagem horizontal.
+
+## Publicação
+
+### Netlify
+
+1. Em **Add new site > Import an existing project**, selecione este repositório.
+2. Deixe o comando de build vazio e o diretório de publicação como `.` (já definidos em `netlify.toml`).
+3. A cada push na branch `main`, o Netlify publica a nova versão automaticamente.
+
+### GitHub Pages
+
+Em **Settings > Pages**, escolha a branch `main` e a pasta raiz. Nesse caso, a política de segurança vale pela tag `<meta>` do `index.html`, já que o GitHub Pages não lê o `netlify.toml`.
+
+## Como contribuir
+
+1. Crie uma branch a partir da `main`.
+2. Para novos textos, acrescente a chave em todos os arquivos de `js/i18n/` e use `data-i18n` no HTML.
+3. Rode `npm test` antes de abrir o pull request.
+4. Use mensagens de commit no padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/).
+
+## Créditos
+
+Fontes, retrato e demais recursos visuais estão descritos em [CREDITS.md](CREDITS.md).
+
+## Contato
+
+- **E-mail:** [jmarcos_duarte@hotmail.com](mailto:jmarcos_duarte@hotmail.com)
+- **LinkedIn:** [linkedin.com/in/jotamarcosduarte](https://www.linkedin.com/in/jotamarcosduarte/)
+- **GitHub:** [github.com/JotaMarcos](https://github.com/JotaMarcos)
 
 ---
 
-## 📌 Sobre Mim
-
-Atuo como **Analista de TI na AADESAM**, pelo **Projeto Novo TJAM**, trabalhando com suporte, sustentação, testes, homologação e integração de sistemas do Poder Judiciário do Amazonas, como:
-
-- PROJUDI  
-- PJeCor  
-- Correições  
-- Certidões  
-- Custas  
-
-Realizo integrações via **API REST** com os Correios (AR Digital) e via **SOAP/MNI** com o Ministério Público.  
-No cotidiano, executo:
-
-- Consultas e manutenções em **PostgreSQL** via DBeaver  
-- Análise de logs em servidores  
-- Gestão de chamados no **JIRA**  
-- Mediação entre áreas de negócio e desenvolvimento, traduzindo necessidades em requisitos técnicos claros  
-
-Também possuo experiência consolidada como **Desenvolvedor Java Full Stack**, utilizando:
-
-- **Spring Boot**, Hibernate, JPA, Maven  
-- **Tomcat**, JUnit, Mockito  
-- **Git**, APIs REST documentadas em Swagger  
-- **Angular** e **TypeScript**  
-- Bancos relacionais (**PostgreSQL**, **Oracle**) e NoSQL  
-
-Atuei em projetos dos setores **Judiciário, Bancário, Governamental, Industrial e Educacional**, com foco em evolução de sistemas legados, refatoração, Clean Code e TDD em ambientes ágeis (Scrum e Kanban).
-
-### 🎓 Certificações
-
-- ITIL 4 Foundation  
-- Scrum Foundation  
-- Kanban Foundation  
-- DevOps Essentials  
-
-### 👨‍🏫 Docência
-
-Sou **Professor Universitário na Faculdade Senac AM (FATESE)**, lecionando:
-
-- Lógica de Programação  
-- Desenvolvimento Web  
-- Testes de Software  
-- Governança de TI  
-- Banco de Dados  
-- Redes  
-- Análise de Sistemas  
-- Cyber Security  
-
-A docência fortalece minha visão sistêmica, comunicação técnica e liderança de times multidisciplinares.
-
----
-
-## 📁 Sobre o Projeto
-
-Este projeto foi criado para apresentar:
-
-- Minha trajetória profissional  
-- Competências técnicas  
-- Projetos desenvolvidos  
-- Certificações  
-- Contatos e redes profissionais  
-
-A proposta é manter um design limpo, responsivo e objetivo, com foco em clareza e profissionalismo.
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-- HTML5  
-- CSS3  
-- JavaScript  
-- GitHub Pages  
-
----
-
-## 📂 Estrutura do Repositório
-masterbare/
-│── assets/
-│── css/
-│── js/
-│── index.html
-│── README.md
-
----
-
-## 🚀 Deploy
-
-O deploy é realizado via **GitHub Pages**:
-
-🔗 https://jotamarcos.github.io/masterbare/
-
----
-
-## 📬 Contato
-
-- **LinkedIn:** https://www.linkedin.com/in/jotamarcos  
-- **GitHub:** https://github.com/JotaMarcos  
-- **Portfólio:** https://jotamarcos.github.io/masterbareh/
-
----
-
-## 📄 Licença
-
-Este projeto está sob a licença **MIT**.  
-Sinta-se à vontade para utilizar como referência ou inspiração.
-
----
-
-## 🎯 Próximos Passos
-
-- Adicionar seção de projetos com cards dinâmicos  
-- Criar página para artigos e conteúdos educacionais  
-- Integrar API para exibir certificados automaticamente  
-- Evoluir o design com animações leves e microinterações  
+<p align="center">© 2026 João Marcos Aires Duarte · Manaus, Amazonas, Brasil</p>
