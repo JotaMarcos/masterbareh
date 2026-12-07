@@ -4,7 +4,7 @@
 
 **Portfólio profissional de João Marcos Aires Duarte**
 
-Conectando ciência, inovação e tecnologia entre profissionais, empresas, academia e mercado.
+Conectando ciência, inovação e tecnologia: engenharia de software sob medida, com produtos e serviços únicos construídos a partir das regras de negócio de cada cliente.
 
 **[Acesse o portfólio online](https://jotamarcos.github.io/masterbareh/)**
 
@@ -32,9 +32,38 @@ O Master Bareh apresenta a trajetória de João Marcos Aires Duarte em três fre
 | **Engenharia** | Projetos autorais em Java, Spring Boot, Angular, Go e TypeScript, cada um com link direto para o repositório ou a demonstração. |
 | **Acadêmica** | Docência em tecnologia na Faculdade Senac AM e materiais didáticos abertos, como o livro de Programação Orientada a Objetos com Java 25. |
 
-O objetivo é que recrutadores, empresas, estudantes e comunidades de desenvolvimento entendam em poucos segundos quem é o autor, o que ele constrói e como iniciar uma conversa.
+**Master Bareh** é a marca profissional de João Marcos Aires Duarte para integrar serviços às demandas de cada cliente. O diferencial é a engenharia de software sob medida: entender o negócio, projetar a solução, construir com qualidade e evoluir junto com o cliente.
+
+O objetivo é que clientes, empresas, recrutadores, estudantes e comunidades de desenvolvimento entendam em poucos segundos quem é o autor, como ele trabalha e como iniciar uma conversa.
 
 ## O que há de novo nesta versão
+
+### Versão 2.1
+
+**Proposta e conteúdo**
+
+- Retratos novos: foto principal no topo e segunda foto na seção "Sobre mim", com enquadramento que preserva o rosto.
+- Seção "Diferencial" com o método de trabalho em quatro etapas e a frase de propósito do Master Bareh.
+- Textos reescritos nos seis idiomas com foco em engenharia de software sob medida; cargo atualizado para Analista de Sistemas e nome completo em todo o site.
+- Faixa em movimento com os traços profissionais: dinâmico, proativo, inovador e comprometido com cada entrega.
+- Recomendações reais do LinkedIn em carrossel, com dados de terceiros ofuscados no repositório.
+
+**Contato**
+
+- WhatsApp no contato e no rodapé, com janela de boas-vindas e mensagem inicial preenchida; abre o aplicativo no celular e o WhatsApp Web no computador.
+
+**Movimento**
+
+- Fundo com rede neural animada: pontos conectados trocam pulsos de luz em cascata e reagem ao mouse.
+- Parallax no topo e nos retratos, camadas em movimento à frente e atrás das fotos, ícones animados e entrada suave das seções.
+- Controle "Movimento" no cabeçalho (Sistema, Ativado, Reduzido), com padrão Ativado.
+
+**Legibilidade e acessibilidade**
+
+- Escala tipográfica ampliada: parágrafos com 16 a 17 px e nenhum texto abaixo de 12 px.
+- Tema padrão passa a seguir o sistema do visitante (claro ou escuro).
+
+### Versão 2.0
 
 A versão 2.0 é uma reestruturação completa do código, mantendo conteúdo, identidade visual e comportamento da versão anterior.
 
@@ -123,13 +152,18 @@ masterbareh/
 | Textos com `data-i18n` | O HTML guarda o conteúdo em português (bom para indexação e para quem navega sem JavaScript) e os demais idiomas são aplicados no navegador. |
 | Fontes e imagens locais | Nenhuma requisição a servidores de terceiros: mais privacidade para o visitante e uma política de segurança restritiva. |
 | Content Security Policy com `'self'` | Bloqueia scripts, estilos e imagens de origem externa; não há código embutido no HTML. |
+| Animações dirigidas por variáveis CSS | O JavaScript apenas escreve posições (`--hero-scroll`, `--parallax`, `--mx`); o CSS decide as transformações, e o controle "Movimento" desliga tudo de uma vez. |
+| Rede neural em `<canvas>` | Um único elemento desenha pontos, linhas e pulsos, com pausa automática quando a aba fica oculta. |
+| Recomendações ofuscadas | Nomes e depoimentos de terceiros não ficam legíveis no código publicado no GitHub; o texto original fica fora do controle de versão. |
 
 ## Acessibilidade
 
 - Link para pular direto ao conteúdo, landmarks (`header`, `nav`, `main`, `footer`) e hierarquia de títulos.
 - Foco visível em todos os elementos interativos e alvos de toque de pelo menos 40 px.
 - Rótulos acessíveis traduzidos junto com o idioma; item de menu da seção atual marcado com `aria-current`.
-- Respeito a `prefers-reduced-motion` e `prefers-contrast`.
+- Tipografia legível para baixa visão: parágrafos com 16 a 17 px, nenhum texto abaixo de 12 px e tamanhos em `rem`, que acompanham o zoom e o tamanho de fonte do navegador.
+- Controle "Movimento" com as opções Sistema (respeita `prefers-reduced-motion`), Ativado e Reduzido; a escolha fica salva.
+- Respeito a `prefers-contrast` e tema que acompanha o claro ou escuro do sistema.
 
 ## Como executar localmente
 
