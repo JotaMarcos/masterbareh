@@ -13,6 +13,10 @@
   --accent-strong: #00e3d1;
   --accent-ink: #06201f;
   --focus: #ffd08a;
+  /* Camadas decorativas do fundo (grade do hero, brilho e pontos do fundo ambiente). */
+  --grid-line: rgba(67,125,137,.07);
+  --hero-glow: rgba(0,209,194,.09);
+  --ambient-dot: rgba(120,186,196,.11);
   --body: "IBM Plex Sans",Arial,sans-serif;
   --mono: "IBM Plex Mono",monospace;
   /* Largura e respiros fluidos: a proporção ocupada pelo conteúdo se mantém do celular ao monitor ultralargo. */

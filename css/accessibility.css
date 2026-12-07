@@ -1,14 +1,28 @@
 /* Preferências de acessibilidade: movimento reduzido e alto contraste. */
 
+/* Movimento reduzido: vale quando o sistema pede (e o visitante não escolheu "Ativado" no
+   controle "Movimento") ou quando o visitante escolhe "Reduzido". */
+
 @media(prefers-reduced-motion:reduce) {
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion="on"]),
+  html:not([data-motion="on"]) *,
+  html:not([data-motion="on"]) *::before,
+  html:not([data-motion="on"]) *::after {
     scroll-behavior: auto!important;
     animation-duration: .01ms!important;
     animation-iteration-count: 1!important;
     transition-duration: .01ms!important;
   }
+}
+
+html[data-motion="off"],
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  scroll-behavior: auto!important;
+  animation-duration: .01ms!important;
+  animation-iteration-count: 1!important;
+  transition-duration: .01ms!important;
 }
 
 @media(prefers-contrast:more) {

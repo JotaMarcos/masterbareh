@@ -4,7 +4,7 @@
   'use strict';
 
   const THEMES = ['system', 'light', 'dark'];
-  const DEFAULT_THEME = 'dark';
+  const DEFAULT_THEME = 'system';
   const THEME_COLORS = { dark: '#07151f', light: '#f2f5f4' };
   const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 

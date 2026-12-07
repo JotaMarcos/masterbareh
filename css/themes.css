@@ -13,6 +13,9 @@ html[data-theme="light"] {
   --accent-strong: #06665e;
   --accent-ink: #fff;
   --focus: #7a350c;
+  --grid-line: rgba(44,116,121,.06);
+  --hero-glow: rgba(8,124,113,.08);
+  --ambient-dot: rgba(8,124,113,.12);
 }
 
 html[data-theme="light"] .main-nav a {
@@ -23,11 +26,6 @@ html[data-theme="light"] .site-controls select {
   background: #fff;
   color: #14232c;
   border-color: #b8c9c4;
-}
-
-html[data-theme="light"] .hero {
-  background-color: var(--bg);
-  background-image: linear-gradient(rgba(44,116,121,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(44,116,121,.06) 1px,transparent 1px),radial-gradient(ellipse at 79% 60%,rgba(8,124,113,.08),transparent 42%);
 }
 
 html[data-theme="light"] .hero-lede {
@@ -111,6 +109,9 @@ html[data-theme="light"] .contribution-row .expertise-stack {
     --accent-strong: #06665e;
     --accent-ink: #fff;
     --focus: #7a350c;
+    --grid-line: rgba(44,116,121,.06);
+    --hero-glow: rgba(8,124,113,.08);
+    --ambient-dot: rgba(8,124,113,.12);
   }
   html[data-theme="system"] .main-nav a {
     color: #14232c;
@@ -119,10 +120,6 @@ html[data-theme="light"] .contribution-row .expertise-stack {
     background: #fff;
     color: #14232c;
     border-color: #b8c9c4;
-  }
-  html[data-theme="system"] .hero {
-    background-color: var(--bg);
-    background-image: linear-gradient(rgba(44,116,121,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(44,116,121,.06) 1px,transparent 1px),radial-gradient(ellipse at 79% 60%,rgba(8,124,113,.08),transparent 42%);
   }
   html[data-theme="system"] .hero-lede {
     color: #3d4f57;

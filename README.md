@@ -61,8 +61,12 @@ A versão 2.0 é uma reestruturação completa do código, mantendo conteúdo, i
 ## Funcionalidades
 
 - **Seis idiomas:** português, inglês, espanhol, italiano, chinês simplificado e japonês. Textos, rótulos acessíveis, título e descrição da página são traduzidos.
-- **Três temas:** escuro (padrão), claro e sistema, que acompanha a preferência do sistema operacional em tempo real.
+- **Três temas:** sistema (padrão), que acompanha em tempo real o tema claro ou escuro do aparelho do visitante, além de claro e escuro fixos.
 - **Preferências salvas:** idioma e tema ficam guardados no navegador; se o armazenamento estiver bloqueado, a página continua funcionando normalmente.
+- **Contato por WhatsApp:** janela de boas-vindas antes de abrir a conversa em nova guia, com mensagem inicial preenchida no idioma ativo; abre o aplicativo no celular e o WhatsApp Web no computador.
+- **Diferencial em destaque:** seção com o método de trabalho (entender o negócio, projetar, construir e evoluir) e a proposta central do Master Bareh: engenharia de software sob medida para as regras de negócio de cada cliente.
+- **Movimento com controle:** rede de pontos animada no fundo, parallax no hero e nos retratos, camadas em movimento à frente e atrás das fotos, faixa com os diferenciais e entrada suave das seções. O controle "Movimento" do cabeçalho oferece Sistema (segue a preferência do sistema operacional), Ativado e Reduzido, e a escolha fica salva.
+- **Recomendações do LinkedIn:** carrossel com depoimentos reais na seção "Sobre mim". Nomes e textos de terceiros não ficam legíveis no repositório (ver [Recomendações](#recomendações-do-linkedin)).
 - **Navegação interligada:** âncoras internas com rolagem suave e links externos abrindo em nova guia com `rel="noopener noreferrer"`.
 
 ## Arquitetura
@@ -80,17 +84,30 @@ masterbareh/
 │   ├── themes.css          Tema claro e tema que segue o sistema
 │   ├── responsive.css      Ajustes por largura de tela
 │   ├── chrome.css          Cabeçalho fixo, controles, faixa de áreas e rodapé
-│   └── accessibility.css   Movimento reduzido e alto contraste
+│   ├── method.css          Seção "Diferencial": método em quatro etapas com ícones animados
+│   ├── motion.css          Fundo animado, parallax e entrada suave do conteúdo
+│   ├── interactions.css    Micro-interações: retrato, selos, setas, ícones e cartões
+│   ├── whatsapp.css        Botão e janela de boas-vindas do WhatsApp
+│   ├── recommendations.css Carrossel de recomendações do LinkedIn
+│   └── accessibility.css   Movimento reduzido (sistema ou controle "Movimento") e alto contraste
 ├── js/
 │   ├── main.js             Ponto de entrada: liga controles, preferências e cabeçalho
 │   ├── modules/
 │   │   ├── i18n.js         Aplica o dicionário do idioma aos atributos data-i18n
 │   │   ├── theme.js        Resolve o tema e sincroniza a cor da barra do navegador
 │   │   ├── header.js       Progresso de leitura, seção ativa e altura do cabeçalho
+│   │   ├── motion.js       Modo de movimento, parallax, inclinação 3D, luz nos cartões e revelação
+│   │   ├── network.js      Rede de pontos animada no fundo (canvas)
+│   │   ├── recommendations.js  Decodifica e exibe as recomendações em carrossel
+│   │   ├── whatsapp.js     Boas-vindas e abertura do WhatsApp (app no celular, Web no computador)
 │   │   └── storage.js      Acesso tolerante a falhas ao localStorage
+│   ├── data/recommendations.js  Recomendações ofuscadas (gerado; não editar à mão)
 │   └── i18n/               Um arquivo de textos por idioma
-├── assets/                 Fontes WOFF2, retrato WebP e favicon SVG
-├── scripts/check-i18n.js   Garante que todos os idiomas têm as mesmas chaves
+├── assets/                 Fontes WOFF2, retratos WebP e favicon SVG
+├── scripts/
+│   ├── check-i18n.js       Garante que todos os idiomas têm as mesmas chaves
+│   └── encode-recommendations.js  Gera js/data/recommendations.js a partir de private/
+├── private/                Fora do Git: textos originais das recomendações
 ├── docs/                   Imagens usadas neste README
 ├── netlify.toml            Publicação, cabeçalhos de segurança e cache
 └── .github/workflows/      Integração contínua
@@ -148,6 +165,18 @@ Roteiro manual recomendado antes de publicar:
 2. Alternar os três temas e recarregar a página para confirmar que a preferência foi mantida.
 3. Navegar pelo menu, pelo rodapé e pelo botão de voltar ao topo.
 4. Repetir no celular (ou no modo responsivo do navegador) e conferir que não há rolagem horizontal.
+
+## Recomendações do LinkedIn
+
+Os depoimentos exibidos na seção "Sobre mim" pertencem a colegas, gestores e parceiros. Para não expor esses dados em texto legível no repositório:
+
+- O texto original fica em `private/recommendations.json`, pasta ignorada pelo Git.
+- `npm run encode:recommendations` gera `js/data/recommendations.js`, com o conteúdo embaralhado (XOR) e codificado em Base64.
+- O navegador decodifica e monta os cartões apenas no carregamento da página; sem JavaScript, a seção fica oculta.
+
+Isto é ofuscação, não criptografia forte: um site estático público precisa entregar ao navegador tudo o que exibe. O objetivo é evitar que nomes e textos de terceiros fiquem expostos no código, em buscas do GitHub ou para robôs de coleta.
+
+Para incluir ou editar um depoimento, altere `private/recommendations.json` (campos `initials`, `name`, `role`, `relation`, `year`, `quote`; `relation` aceita `recRelTeam`, `recRelManager`, `recRelMentor` ou `recRelSenior`) e rode o comando acima.
 
 ## Publicação
 

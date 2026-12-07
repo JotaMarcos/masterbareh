@@ -113,7 +113,7 @@ html {
 .control label::before {
   margin-right: 5px;
   color: var(--accent);
-  font-size: .8rem;
+  font-size: 1rem;
 }
 
 .control-theme label::before {
@@ -122,6 +122,10 @@ html {
 
 .control-language label::before {
   content: "文";
+}
+
+.control-motion label::before {
+  content: "∿";
 }
 
 .select-field {
@@ -208,7 +212,7 @@ html[data-theme] .site-controls select {
 .footer-lede {
   max-width: 38ch;
   margin: 0 0 18px;
-  font-size: .86rem;
+  font-size: 1rem;
   line-height: 1.6;
 }
 
@@ -253,7 +257,7 @@ html[data-theme] .site-controls select {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
   color: var(--accent);
-  font: 400 .62rem/1.5 var(--mono);
+  font: 400 .75rem/1.5 var(--mono);
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -272,13 +276,13 @@ html[data-theme] .site-controls select {
   justify-content: space-between;
   gap: 10px;
   color: var(--ink);
-  font-size: .86rem;
+  font-size: 1rem;
   transition: color .2s var(--ease), padding-left .2s var(--ease);
 }
 
 .footer-arrow {
   color: var(--muted);
-  font-size: .8rem;
+  font-size: 1rem;
   opacity: 0;
   transform: translate(-4px, 4px);
   transition: opacity .2s var(--ease), transform .2s var(--ease);
@@ -302,7 +306,7 @@ html[data-theme] .site-controls select {
   align-items: center;
   gap: 10px;
   color: var(--accent);
-  font: 400 .6rem/1.5 var(--mono);
+  font: 400 .75rem/1.5 var(--mono);
   letter-spacing: .08em;
 }
 
@@ -332,7 +336,7 @@ html[data-theme] .site-controls select {
   justify-content: space-between;
   gap: 8px 20px;
   border-top: 1px solid var(--line);
-  font: 400 .62rem/1.5 var(--mono);
+  font: 400 .75rem/1.5 var(--mono);
   letter-spacing: .04em;
 }
 
@@ -348,7 +352,7 @@ html[data-theme] .site-controls select {
   border: 1px solid var(--accent);
   border-radius: 50%;
   color: var(--accent);
-  font-size: .95rem;
+  font-size: 1.0625rem;
   transition: background-color .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
 }
 
@@ -387,7 +391,7 @@ html[data-theme] .signal-inner > div {
   place-items: center;
   border: 1px solid var(--accent);
   color: var(--accent);
-  font: 400 .66rem var(--mono);
+  font: 400 .8rem var(--mono);
   content: "0" counter(signal);
   transform: translateY(-50%);
 }
@@ -473,8 +477,44 @@ html[data-theme] .signal-inner > div {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .status-dot {
+  html:not([data-motion="on"]) .status-dot {
     animation: none;
   }
 }
 
+html[data-motion="off"] .status-dot {
+  animation: none;
+}
+
+
+/* Legibilidade com a escala tipográfica maior: itens do menu nunca quebram linha e,
+   em telas médias, os controles mostram só o ícone (o nome segue no aria-label). */
+.main-nav a {
+  white-space: nowrap;
+}
+
+@media (max-width: 1366px) {
+  .control label {
+    font-size: 0;
+  }
+}
+
+/* Celular: Tema e Movimento lado a lado; Idioma ocupa a linha de baixo inteira. */
+@media (max-width: 680px) {
+  .site-controls,
+  html[data-theme] .site-controls {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    row-gap: 4px;
+  }
+
+  .control-language {
+    grid-column: 1 / -1;
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+  }
+
+  .control + .control.control-language {
+    border-left: 0;
+  }
+}

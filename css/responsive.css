@@ -48,10 +48,10 @@
     height: 34px;
   }
   .wordmark-copy strong {
-    font-size: .76rem;
+    font-size: .875rem;
   }
   .wordmark-copy small {
-    font-size: .51rem;
+    font-size: .75rem;
   }
   .main-nav {
     order: 3;
@@ -63,7 +63,7 @@
     padding-top: 5px;
   }
   .main-nav a {
-    font-size: .77rem;
+    font-size: .875rem;
     white-space: nowrap;
   }
   .nav-contact {
@@ -78,12 +78,12 @@
     padding-top: 8px;
   }
   .site-controls label {
-    font-size: .58rem;
+    font-size: .75rem;
   }
   .site-controls select {
     min-height: 40px;
     max-width: unset;
-    font-size: .73rem;
+    font-size: .875rem;
   }
   .hero-inner {
     grid-template-columns: 1fr;
@@ -98,7 +98,7 @@
     line-height: .99;
   }
   .hero-lede {
-    font-size: .99rem;
+    font-size: 1.0625rem;
     margin-top: 17px;
     line-height: 1.72;
   }
@@ -120,11 +120,10 @@
     bottom: -12px;
   }
   .hero-portrait img {
-    aspect-ratio: 1/1.05;
     padding: 7px;
   }
   .hero-portrait figcaption {
-    font-size: .58rem;
+    font-size: .75rem;
     padding-top: 12px;
   }
   .hero-portrait figcaption:before {
@@ -150,7 +149,7 @@
     border-bottom: 0;
   }
   .signal-inner strong {
-    font-size: .92rem;
+    font-size: 1.0625rem;
   }
   .section-heading {
     display: block;
@@ -163,7 +162,7 @@
   }
   .section-intro {
     margin-top: 12px;
-    font-size: .87rem;
+    font-size: 1rem;
   }
   .project-grid {
     grid-template-columns: 1fr;
@@ -183,7 +182,7 @@
     font-size: 1.2rem;
   }
   .project-body>p:not(.project-type) {
-    font-size: .84rem;
+    font-size: 1rem;
   }
   .project-actions {
     left: 18px;
@@ -202,11 +201,15 @@
     padding-top: 57px;
     padding-bottom: 57px;
   }
+  .about-portrait {
+    width: min(72%,300px);
+    margin-top: 26px;
+  }
   .about h2 {
     max-width: 560px;
   }
   .about-content>p {
-    font-size: .88rem;
+    font-size: 1rem;
   }
   .expertise {
     grid-template-columns: 1fr;
@@ -249,7 +252,7 @@
     min-height: 60px;
   }
   .contact-links strong {
-    font-size: .78rem;
+    font-size: .875rem;
   }
 }
 
@@ -258,7 +261,7 @@
     gap: 7px;
   }
   .wordmark-copy small {
-    font-size: .48rem;
+    font-size: .75rem;
   }
   .site-controls {
     display: grid;
@@ -270,18 +273,18 @@
     padding-left: 6px;
   }
   .site-controls label {
-    font-size: .55rem;
+    font-size: .75rem;
   }
   .hero h1 {
     font-size: 2.9rem;
   }
   .project-state {
-    font-size: .55rem;
+    font-size: .75rem;
   }
   .main-nav {
     gap: 11px;
   }
   .main-nav a {
-    font-size: .73rem;
+    font-size: .875rem;
   }
 }
