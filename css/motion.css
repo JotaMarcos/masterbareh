@@ -1,0 +1,324 @@
+/* Movimento: fundo ambiente, camadas do hero com parallax, retrato do "Sobre mim" e entrada suave
+   do conteúdo. As posições vêm de variáveis escritas por js/modules/motion.js (--hero-scroll, --mx,
+   --my, --parallax, --ambient-y, --ambient-shift) e só são aplicadas com a classe .motion-ok,
+   que o script não adiciona quando o visitante prefere movimento reduzido. */
+
+/* Conteúdo acima do fundo ambiente fixo. */
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fundo ambiente: visível nas seções transparentes (projetos, atuação, conexões). */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ambient::before {
+  position: absolute;
+  inset: -64px 0;
+  background-image: radial-gradient(circle,var(--ambient-dot) 1px,transparent 1.6px);
+  background-size: 32px 32px;
+  content: "";
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%,#000 25%,transparent 80%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%,#000 25%,transparent 80%);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.ambient-orb-a {
+  top: -14vmax;
+  right: -14vmax;
+  width: 52vmax;
+  height: 52vmax;
+  background: radial-gradient(circle,color-mix(in srgb,var(--accent) 10%,transparent),transparent 66%);
+  animation: ambient-drift-a 38s ease-in-out infinite alternate;
+}
+
+.ambient-orb-b {
+  bottom: -18vmax;
+  left: -16vmax;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle,color-mix(in srgb,#3b82f6 8%,transparent),transparent 66%);
+  animation: ambient-drift-b 46s ease-in-out infinite alternate;
+}
+
+.motion-ok .ambient::before {
+  transform: translate3d(0,calc(var(--ambient-shift,0) * -1px),0);
+}
+
+.motion-ok .ambient-orb-a {
+  translate: 0 calc(var(--ambient-y,0) * -.12px);
+}
+
+.motion-ok .ambient-orb-b {
+  translate: 0 calc(var(--ambient-y,0) * -.08px);
+}
+
+@keyframes ambient-drift-a {
+  to {
+    transform: translate3d(-9vmax,12vmax,0) scale(1.12);
+  }
+}
+
+@keyframes ambient-drift-b {
+  to {
+    transform: translate3d(11vmax,-8vmax,0) scale(.9);
+  }
+}
+
+/* Hero: grade, feixes de luz e brilhos em camadas de profundidades diferentes. */
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: -180px -24px -60px;
+  background-image: linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: linear-gradient(to bottom,#000 72%,transparent);
+  mask-image: linear-gradient(to bottom,#000 72%,transparent);
+  will-change: transform;
+}
+
+.hero-streak {
+  position: absolute;
+  display: block;
+  opacity: 0;
+}
+
+/* Os feixes correm sobre as linhas da grade (múltiplos de 60px a partir da origem da camada). */
+.hero-streak-h {
+  top: 420px;
+  left: 0;
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,var(--accent),transparent);
+  animation: hero-streak-x 10s linear 1.2s infinite;
+}
+
+.hero-streak-late {
+  top: 720px;
+  animation-duration: 13s;
+  animation-delay: 6s;
+}
+
+.hero-streak-v {
+  top: 0;
+  left: 840px;
+  width: 1px;
+  height: 180px;
+  background: linear-gradient(180deg,transparent,var(--accent),transparent);
+  animation: hero-streak-y 12s linear 3.5s infinite;
+}
+
+@keyframes hero-streak-x {
+  0% {
+    opacity: 0;
+    transform: translateX(-220px);
+  }
+  12%,
+  70% {
+    opacity: .75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(110vw);
+  }
+}
+
+@keyframes hero-streak-y {
+  0% {
+    opacity: 0;
+    transform: translateY(-200px);
+  }
+  15%,
+  70% {
+    opacity: .7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(1100px);
+  }
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.hero-orb-a {
+  top: 50%;
+  right: 2%;
+  width: 560px;
+  height: 560px;
+  margin-top: -280px;
+  background: radial-gradient(circle,color-mix(in srgb,var(--accent) 15%,transparent),transparent 68%);
+  animation: hero-orb-a 16s ease-in-out infinite alternate;
+}
+
+.hero-orb-b {
+  top: -12%;
+  left: 18%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle,color-mix(in srgb,#3b82f6 9%,transparent),transparent 68%);
+  animation: hero-orb-b 21s ease-in-out infinite alternate;
+}
+
+@keyframes hero-orb-a {
+  to {
+    transform: translate3d(-60px,40px,0) scale(1.08);
+  }
+}
+
+@keyframes hero-orb-b {
+  to {
+    transform: translate3d(80px,60px,0) scale(.92);
+  }
+}
+
+.motion-ok .hero-grid {
+  transform: translate3d(calc(var(--mx,0) * -10px),calc(var(--hero-scroll,0) * .25px + var(--my,0) * -8px),0);
+}
+
+.motion-ok .hero-orb-a {
+  translate: calc(var(--mx,0) * 26px) calc(var(--hero-scroll,0) * .2px + var(--my,0) * 20px);
+}
+
+.motion-ok .hero-orb-b {
+  translate: calc(var(--mx,0) * -18px) calc(var(--hero-scroll,0) * .32px + var(--my,0) * -14px);
+}
+
+.motion-ok .hero-copy {
+  transform: translate3d(0,calc(var(--hero-scroll,0) * .12px),0);
+}
+
+/* Retrato do hero: foto, anel e painel deslocam-se em ritmos diferentes, criando profundidade. */
+.motion-ok .hero-portrait img {
+  transform: translate3d(calc(var(--mx,0) * -5px),calc(var(--hero-scroll,0) * -.1px + var(--my,0) * -8px),0);
+}
+
+.motion-ok .hero-portrait::before {
+  transform: translate3d(calc(var(--mx,0) * 16px),calc(var(--hero-scroll,0) * -.16px + var(--my,0) * 12px),0);
+}
+
+.motion-ok .hero-portrait::after {
+  transform: translate3d(calc(var(--mx,0) * 9px),calc(var(--hero-scroll,0) * .06px + var(--my,0) * 8px),0);
+}
+
+/* Entrada do hero ao carregar a página (puramente CSS: não depende do script). */
+
+.hero-copy > *,
+.hero-portrait {
+  animation: hero-enter .9s var(--ease) both;
+}
+
+.hero-copy > :nth-child(2) {
+  animation-delay: .08s;
+}
+
+.hero-copy > :nth-child(3) {
+  animation-delay: .16s;
+}
+
+.hero-copy > :nth-child(4) {
+  animation-delay: .24s;
+}
+
+.hero-copy > :nth-child(5) {
+  animation-delay: .32s;
+}
+
+/* Depois de entrar, o retrato flutua suavemente sem parar. */
+.hero-portrait {
+  animation: hero-portrait-enter 1.1s var(--ease) .18s both,portrait-float 7s ease-in-out 1.3s infinite alternate;
+}
+
+@keyframes portrait-float {
+  from {
+    transform: translate3d(0,0,0);
+  }
+  to {
+    transform: translate3d(0,-12px,0);
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0,22px,0);
+  }
+}
+
+@keyframes hero-portrait-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0,26px,0) scale(.97);
+  }
+}
+
+/* Retrato do "Sobre mim": a foto desliza dentro da moldura enquanto a seção passa pela tela. */
+
+.motion-ok .about-portrait img {
+  transform: translate3d(0,calc(var(--parallax,0) * -24px),0);
+}
+
+.motion-ok .about-portrait::after {
+  transform: translate3d(0,calc(var(--parallax,0) * 16px),0);
+}
+
+/* Entrada suave dos blocos de conteúdo ao rolar. :root aumenta a especificidade para vencer
+   as transições próprias dos cartões; o script remove as classes ao fim da animação. */
+
+:root.motion-ok .reveal {
+  opacity: 0;
+  transform: translate3d(0,28px,0);
+  transition: opacity .8s var(--ease) var(--reveal-delay,0ms),transform .8s var(--ease) var(--reveal-delay,0ms);
+}
+
+:root.motion-ok .reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 680px) {
+  .hero-orb-a {
+    right: -40%;
+    width: 420px;
+    height: 420px;
+    margin-top: -60px;
+  }
+}
+
+@media print {
+  .ambient,
+  .hero-backdrop {
+    display: none;
+  }
+}
