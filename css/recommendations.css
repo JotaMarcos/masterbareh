@@ -1,0 +1,239 @@
+/* Recomendações do LinkedIn na seção "Sobre mim": cartões em carrossel com barra de
+   progresso. Sem a classe .is-carousel (sem JavaScript) os cartões ficam empilhados. */
+
+.recommendations {
+  position: relative;
+  margin-top: 28px;
+  padding: 22px clamp(18px,2.4vw,30px) 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg,color-mix(in srgb,var(--accent) 8%,var(--surface-raised)),var(--surface-raised) 60%);
+  overflow: hidden;
+}
+
+.recommendations::before {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 48px;
+  height: 3px;
+  background: var(--accent);
+  content: "";
+}
+
+.rec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.rec-head .eyebrow {
+  font-size: .75rem;
+  letter-spacing: .1em;
+}
+
+.rec-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rec-controls[hidden] {
+  display: none;
+}
+
+.rec-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  cursor: pointer;
+  transition: border-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease);
+}
+
+.rec-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.rec-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.rec-count {
+  min-width: 52px;
+  color: var(--muted);
+  font: 400 .75rem var(--mono);
+  text-align: center;
+}
+
+/* Barra de progresso: a animação define o tempo de cada depoimento. */
+.rec-progress {
+  display: block;
+  height: 2px;
+  margin: 14px 0 18px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.rec-progress::after {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.rec-progress.is-running::after {
+  animation: rec-progress 9s linear forwards;
+}
+
+.recommendations.is-paused .rec-progress::after,
+.recommendations.is-offscreen .rec-progress::after {
+  animation-play-state: paused;
+}
+
+@keyframes rec-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.rec-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 22px;
+}
+
+/* Carrossel: todos os cartões no mesmo espaço; a altura acompanha o maior depoimento. */
+.is-carousel .rec-list {
+  gap: 0;
+}
+
+.is-carousel .rec-card {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(18px,0,0);
+  transition: opacity .55s var(--ease),transform .55s var(--ease),visibility 0s linear .55s;
+}
+
+.is-carousel .rec-card.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .55s var(--ease),transform .55s var(--ease),visibility 0s;
+}
+
+.rec-quote {
+  position: relative;
+  margin: 0;
+  padding-left: 30px;
+}
+
+.rec-quote::before {
+  position: absolute;
+  top: -10px;
+  left: -2px;
+  color: var(--accent);
+  font: 600 2.8rem/1 var(--body);
+  content: "“";
+}
+
+.rec-quote p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+}
+
+.rec-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-left: 30px;
+}
+
+.rec-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: color-mix(in srgb,var(--accent) 12%,transparent);
+  color: var(--accent);
+  font: 600 .875rem var(--mono);
+  letter-spacing: .04em;
+}
+
+.rec-person {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.rec-person strong {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.rec-role,
+.rec-meta {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.rec-meta {
+  color: var(--accent);
+  font: 400 .75rem/1.5 var(--mono);
+  letter-spacing: .04em;
+}
+
+.rec-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+.rec-note .text-link {
+  min-height: 36px;
+  font-size: .875rem;
+}
+
+@media (max-width: 680px) {
+  .rec-quote,
+  .rec-author {
+    padding-left: 0;
+  }
+  .rec-quote::before {
+    position: static;
+    display: block;
+    height: 22px;
+  }
+  .rec-quote p {
+    font-size: 1.0625rem;
+  }
+}

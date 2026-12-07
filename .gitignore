@@ -11,3 +11,6 @@ Thumbs.db
 
 # Logs
 npm-debug.log*
+
+# Dados de terceiros em texto legível: nunca versionar (ver scripts/encode-recommendations.js)
+private/
