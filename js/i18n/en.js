@@ -147,6 +147,7 @@
     "contactText": "Tell me about your challenge. Together, we turn business rules into tailored products and services. I'm also happy to talk about technology, education and professional opportunities.",
     "emailButton": "Send an email",
     "emailLabel": "EMAIL",
+    "lattesText": "Academic resume",
     "linkedinText": "Professional profile",
     "githubText": "Projects and code",
     "contactAvailability": "OPEN TO NEW PROJECTS AND CONNECTIONS",

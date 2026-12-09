@@ -147,6 +147,7 @@
     "contactText": "告诉我您的挑战。我们一起把业务规则转化为量身定制的产品与服务。也欢迎交流技术、教育和职业机会。",
     "emailButton": "发送邮件",
     "emailLabel": "电子邮件",
+    "lattesText": "学术简历",
     "linkedinText": "职业主页",
     "githubText": "项目与代码",
     "contactAvailability": "欢迎新项目与合作",

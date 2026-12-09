@@ -238,6 +238,7 @@ Fontes, retrato e demais recursos visuais estão descritos em [CREDITS.md](CREDI
 ## Contato
 
 - **E-mail:** [jmarcos_duarte@hotmail.com](mailto:jmarcos_duarte@hotmail.com)
+- **Lattes:** [lattes.cnpq.br/8690024517095741](https://lattes.cnpq.br/8690024517095741)
 - **LinkedIn:** [linkedin.com/in/jotamarcosduarte](https://www.linkedin.com/in/jotamarcosduarte/)
 - **GitHub:** [github.com/JotaMarcos](https://github.com/JotaMarcos)
 

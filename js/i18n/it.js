@@ -147,6 +147,7 @@
     "contactText": "Raccontami la tua sfida. Insieme trasformiamo le regole di business in prodotti e servizi su misura. Parlo volentieri anche di tecnologia, formazione e opportunità professionali.",
     "emailButton": "Invia un’email",
     "emailLabel": "EMAIL",
+    "lattesText": "Curriculum accademico",
     "linkedinText": "Profilo professionale",
     "githubText": "Progetti e codice",
     "contactAvailability": "APERTO A NUOVI PROGETTI E CONTATTI",

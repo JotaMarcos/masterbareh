@@ -252,6 +252,15 @@ html[data-theme] .site-controls select {
   stroke-linejoin: round;
 }
 
+.lattes-logo {
+  width: 18px;
+  height: 18px;
+  clip-path: circle(50%);
+  mix-blend-mode: lighten;
+  object-fit: cover;
+  object-position: center;
+}
+
 .footer-title {
   margin: 4px 0 14px;
   padding-bottom: 10px;

@@ -147,6 +147,7 @@
     "contactText": "課題をお聞かせください。ビジネスルールを、オーダーメイドの製品とサービスへと一緒に形にします。技術、教育、キャリアの機会についてのご相談も歓迎します。",
     "emailButton": "メールを送る",
     "emailLabel": "メール",
+    "lattesText": "学術的経歴書",
     "linkedinText": "プロフィール",
     "githubText": "プロジェクトとコード",
     "contactAvailability": "新しいプロジェクトとつながりを歓迎します",

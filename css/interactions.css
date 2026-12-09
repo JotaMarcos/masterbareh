@@ -226,8 +226,13 @@
   transition: transform .3s var(--ease);
 }
 
-.footer-social a:hover svg {
+.footer-social a:hover svg,
+.footer-social a:hover .lattes-logo {
   transform: rotate(-10deg) scale(1.15);
+}
+
+.lattes-logo {
+  transition: transform .3s var(--ease);
 }
 
 /* Faixa de pilares: os números brilham em sequência. */
